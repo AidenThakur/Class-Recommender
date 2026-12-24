@@ -1,13 +1,8 @@
-#import nltk
-#nltk.download('stopwords')
-#nltk.download('punkt') # Often
-
 import os
 from pathlib import Path
 import pandas as pd
 import string
-import nltk
-from nltk.corpus import stopwords
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 import re
@@ -42,30 +37,8 @@ def process_text(text):
     # text = re.sub(r'\d+', '', text)
 
     # 4. Remove stopwords
-    try:
-        stop_words = set(stopwords.words('english'))
-        # Add any custom words to remove (optional)
-        # custom_stops = {"will", "also", "course", "student", "students", "introduction"}
-        # stop_words.update(custom_stops)
-
-        # Tokenize (split into words) - simple split is often enough after punctuation removal
-        words = text.split()
-        # More robust tokenization if needed:
-        # from nltk.tokenize import word_tokenize
-        # words = word_tokenize(text)
-
-        filtered_words = [word for word in words if word not in stop_words and len(word) > 1] # Keep words longer than 1 char
-        text = ' '.join(filtered_words)
-
-    except LookupError:
-        print("Error: NLTK stopwords not found. Please run:")
-        print("import nltk")
-        print("nltk.download('stopwords')")
-        # Return unprocessed text if stopwords aren't available
-        return text.strip()
-    except Exception as e:
-        print(f"Error during stopword removal: {e}")
-        return text.strip() # Return partially processed text
+    words = text.split()
+    text = ' '.join(w for w in words if w not in ENGLISH_STOP_WORDS and len(w) > 1)
 
     # 5. Remove extra whitespace (leading/trailing and multiple spaces)
     text = re.sub(r'\s+', ' ', text).strip()

@@ -2,7 +2,7 @@
 
 Which Cal Poly Humboldt major fits your interests? Answer 15 questions and get a ranked list and chart, scored against the course descriptions of 111 majors.
 
-This started as a class project that was not pushed at the time. The first commit holds the original code. I updated it in December 2026, with help from an AI coding assistant.
+This started as a class project that was not pushed at the time. The first commit holds the original code and data, sorted into folders. I updated it in December 2026, with help from an AI coding assistant.
 
 ## What changed after the class version
 

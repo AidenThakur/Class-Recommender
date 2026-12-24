@@ -3,6 +3,7 @@
 #nltk.download('punkt') # Often
 
 import os
+from pathlib import Path
 import pandas as pd
 import string
 import nltk
@@ -12,8 +13,8 @@ import matplotlib.pyplot as plt
 import re
 
 # --- Configuration ---
-INPUT_DIR = "course_descriptions_auto"  # Directory containing the CSV files
-OUTPUT_DIR = "word_clouds"             # Directory to save the generated word cloud images
+INPUT_DIR = str(Path(__file__).resolve().parents[1] / "data" / "course_descriptions")  # Directory containing the CSV files
+OUTPUT_DIR = str(Path(__file__).resolve().parents[1] / "outputs" / "word_clouds")             # Directory to save the generated word cloud images
 DESCRIPTION_COLUMN = "description"     # Name of the column containing text
 # --- End Configuration ---
 
@@ -117,7 +118,7 @@ if __name__ == "__main__":
     # Create output directory if it doesn't exist
     if not os.path.exists(OUTPUT_DIR):
         try:
-            os.makedirs(OUTPUT_DIR)
+            os.makedirs(OUTPUT_DIR, exist_ok=True)
             print(f"Created output directory: {OUTPUT_DIR}")
         except OSError as e:
             print(f"Error creating output directory '{OUTPUT_DIR}': {e}")

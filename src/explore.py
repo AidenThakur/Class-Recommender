@@ -1,74 +1,24 @@
-import os
-import numpy as np
-import csv
-from collections import Counter, defaultdict
-import pickle # To load the linkage matrix easily
+"""Narrow down majors by repeatedly picking between two groups of concepts.
 
-# --- Configuration ---
-FREQUENCY_DIR = "word_frequencies"  # Directory containing the word frequency CSV files
-LINKAGE_FILE = "major_linkage.pkl" # File where the linkage matrix will be saved/loaded from
-CLUSTER_ASSIGNMENTS_CSV = "major_cluster_assignments.csv" # To load final cluster info (optional but good)
-OPTIMAL_THRESHOLD_FILE = "optimal_threshold.txt" # File to save/load the threshold
-TOP_N_WORDS = 7 # Number of representative words to show per branch
-# --- End Configuration ---
+Run src/cluster_majors.py first.
+"""
+import pickle
+from collections import Counter, defaultdict
+
+from common import OUTPUT_DIR, build_profiles, load_majors
+
+LINKAGE_FILE = OUTPUT_DIR / "major_linkage.pkl"
+OPTIMAL_THRESHOLD_FILE = OUTPUT_DIR / "optimal_threshold.txt"
+TOP_N_WORDS = 7
 
 # --- Data Loading Functions ---
 
-def load_frequency_data(directory):
-    """Loads word frequency data from CSV files in the specified directory."""
-    major_frequencies = {}
-    major_names_list = []
-    print(f"Loading frequency data from: {directory}")
-    try:
-        csv_files = sorted([f for f in os.listdir(directory) if f.lower().endswith('.csv')]) # Sort for consistent order
-        if not csv_files:
-            print(f"Error: No CSV files found in '{directory}'.")
-            return None, None
-
-        for filename in csv_files:
-            base_name = os.path.splitext(filename)[0]
-            major_name = base_name.replace('_frequencies', '').replace('_descriptions', '')
-            major_name = major_name.replace('_', ' ').title()
-
-            filepath = os.path.join(directory, filename)
-            try:
-                freq_dict = {}
-                with open(filepath, 'r', encoding='utf-8') as f:
-                    reader = csv.reader(f)
-                    header = next(reader)
-                    if header != ['Word', 'Frequency']:
-                         print(f"Warning: Unexpected header in {filename}: {header}. Assuming Word, Frequency columns.")
-                    for row in reader:
-                        if len(row) == 2:
-                            word, freq_str = row
-                            try:
-                                freq = int(freq_str)
-                                if freq > 0:
-                                    freq_dict[word] = freq
-                            except ValueError:
-                                pass # Ignore parsing errors here, focus on loading
-                        # else: ignore malformed rows silently for this script
-
-                if freq_dict:
-                    major_index = len(major_names_list) # Assign index based on loading order
-                    major_frequencies[major_index] = freq_dict
-                    major_names_list.append(major_name)
-                    # print(f"  Loaded {len(freq_dict)} words for: {major_name} (Index: {major_index})")
-                # else: print(f"  Warning: No valid frequency data found in {filename} for {major_name}. Skipping.")
-
-            except Exception as e:
-                print(f"Error reading or processing {filename}: {e}")
-
-        if not major_frequencies:
-             print("Error: Failed to load frequency data for any major.")
-             return None, None
-
-        print(f"Loaded data for {len(major_names_list)} majors.")
-        return major_frequencies, major_names_list
-
-    except Exception as e:
-        print(f"Error accessing directory {directory}: {e}")
-        return None, None
+def load_frequency_data():
+    """Word counts per major, used to describe each branch."""
+    names, texts = load_majors()
+    vectorizer, _ = build_profiles(texts)
+    analyze = vectorizer.build_analyzer()
+    return {i: Counter(analyze(text)) for i, text in enumerate(texts)}, names
 
 def load_linkage_matrix(filename):
     """Loads the linkage matrix from a pickle file."""
@@ -269,7 +219,7 @@ def interactive_explore(linked, major_freq_data, major_names, optimal_threshold)
 # --- Execution ---
 if __name__ == "__main__":
     # 1. Load necessary data
-    major_frequencies, major_names_list = load_frequency_data(FREQUENCY_DIR)
+    major_frequencies, major_names_list = load_frequency_data()
     linked_matrix = load_linkage_matrix(LINKAGE_FILE)
     opt_threshold = load_optimal_threshold(OPTIMAL_THRESHOLD_FILE)
 
@@ -279,5 +229,5 @@ if __name__ == "__main__":
         interactive_explore(linked_matrix, major_frequencies, major_names_list, opt_threshold)
     else:
         print("\nExiting due to errors loading necessary data.")
-        print("Please ensure you have run the clustering script (`cluster_majors.py` or similar)")
+        print("Please ensure you have run the clustering script (`src/cluster_majors.py`)")
         print(f"and that the required files ({LINKAGE_FILE}, {OPTIMAL_THRESHOLD_FILE}) exist.") 

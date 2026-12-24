@@ -1,0 +1,12 @@
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+seaborn
+# only for word clouds
+nltk
+wordcloud
+# only to re-scrape the catalog
+selenium
+webdriver-manager

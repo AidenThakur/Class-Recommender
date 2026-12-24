@@ -10,6 +10,7 @@ import csv
 import re
 import time
 import os
+from pathlib import Path
 from urllib.parse import urljoin # Needed to construct absolute URLs
 import random
 
@@ -451,7 +452,7 @@ def save_data_to_csv(data, filename):
 if __name__ == "__main__":
     # --- Configuration ---
     MAJORS_LIST_URL = "https://catalog.humboldt.edu/content.php?catoid=12&navoid=2007" # Make sure this is correct
-    output_dir = "course_descriptions_auto" # The directory where previous results were saved
+    output_dir = str(Path(__file__).resolve().parents[1] / "data" / "course_descriptions") # The directory where previous results were saved
 
     # Optional: Re-enable headless mode if desired
     # In create_driver function, UNCOMMENT: chrome_options.add_argument("--headless")

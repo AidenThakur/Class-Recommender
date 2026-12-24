@@ -14,7 +14,7 @@ Open `docs/index.html` in a browser. No server or install is needed.
 
 It is plain HTML, CSS and JavaScript. After the course data changes, rebuild its data with `python src/build_dashboard.py`.
 
-To put it online, make the repo public, then in Settings > Pages deploy from the `main` branch, folder `/docs`.
+To put it online, in Settings > Pages deploy from the `main` branch, folder `/docs`.
 
 The dashboard was added in December 2026 with help from an AI coding assistant; it was not part of the class project.
 

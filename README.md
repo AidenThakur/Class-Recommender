@@ -1,5 +1,8 @@
 # Class Recommender
 
+Old project that I worked on to learn about recommender systems. It scrapes key words/details from Cal Poly Humboldt major classes asks you a series of questions where it will then recommend a major
+
+
 Which Cal Poly Humboldt major fits your interests? A scraper collects the course descriptions for every bachelor's major from the university catalog, and a short questionnaire ranks the majors against your answers.
 
 This started as a class project that was not pushed at the time. The first commit holds the original code and data, sorted into folders. I updated it in December 2026, with help from an AI coding assistant.

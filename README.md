@@ -1,8 +1,27 @@
 # Class Recommender
 
-Which Cal Poly Humboldt major fits your interests? Answer 15 questions and get a ranked list and chart, scored against the course descriptions of 111 majors.
+Which Cal Poly Humboldt major fits your interests? A scraper collects the course descriptions for every bachelor's major from the university catalog, and a short questionnaire ranks the majors against your answers.
 
 This started as a class project that was not pushed at the time. The first commit holds the original code and data, sorted into folders. I updated it in December 2026, with help from an AI coding assistant.
+
+## The scraper
+
+```bash
+python src/scrape_catalog.py --sample   # quick check: 1 course page, 2 majors
+python src/scrape_catalog.py            # full run
+```
+
+It works in three steps:
+
+1. Read the programs page and keep the bachelor's majors.
+2. Read the catalog's course list, 100 courses per page, with full descriptions.
+3. Read each major's page for its course codes, match them to step 2, and write one CSV per major.
+
+The site's `robots.txt` asks for 120 seconds between requests, so a full run takes several hours. Pages are cached in `data/cache/`, and a stopped run picks up where it left off.
+
+For another catalog year, pass `--catoid`, `--programs-page` and `--courses-page`, using the numbers in that catalog's page addresses.
+
+The saved data in `data/` came from the class version of the scraper. The current scraper replaced it in December 2026 and has been tested on stand-in pages only, not yet run against the live site.
 
 ## What changed after the class version
 
@@ -11,6 +30,7 @@ This started as a class project that was not pushed at the time. The first commi
 | Text representation | Raw word counts | TF-IDF |
 | Similarity between majors | Sørensen-Dice | Cosine |
 | Clustering linkage | Ward | Average |
+| Scraping | Browser clicks through each major's courses | Plain page requests, cached and rate limited |
 | Interaction | Pick A or B down a cluster tree | That, plus a rated questionnaire with fit scores and a chart |
 
 ## Run it

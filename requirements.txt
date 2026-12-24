@@ -6,6 +6,9 @@ matplotlib
 seaborn
 # only for word clouds
 wordcloud
-# only to re-scrape the catalog
+# for the scraper
+requests
+beautifulsoup4
+# only for scrape_outcomes.py
 selenium
 webdriver-manager

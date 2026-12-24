@@ -4,6 +4,20 @@ Which Cal Poly Humboldt major fits your interests? A scraper collects the course
 
 This started as a class project that was not pushed at the time. The first commit holds the original code and data, sorted into folders. I updated it in December 2026, with help from an AI coding assistant.
 
+## Dashboard
+
+Open `docs/index.html` in a browser. No server or install is needed.
+
+- Fifteen sliders that rerank the majors as you move them
+- A map of all majors, placed by course similarity (t-SNE)
+- For any major: which of your interests drive its score, its distinctive words, similar majors and its courses
+
+It is plain HTML, CSS and JavaScript. After the course data changes, rebuild its data with `python src/build_dashboard.py`.
+
+To put it online, make the repo public, then in Settings > Pages deploy from the `main` branch, folder `/docs`.
+
+The dashboard was added in December 2026 with help from an AI coding assistant; it was not part of the class project.
+
 ## The scraper
 
 ```bash
@@ -58,5 +72,6 @@ python src/explore.py            # A/B exploration (run cluster_majors.py first)
 
 ```
 data/   course descriptions (one CSV per major) and program learning outcomes
-src/    scrapers, profile building, clustering, questionnaire, exploration
+docs/   dashboard
+src/    dashboard builder, scrapers, profile building, clustering, questionnaire, exploration
 ```

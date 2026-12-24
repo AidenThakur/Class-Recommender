@@ -29,6 +29,15 @@ def main():
     xy = TSNE(metric="precomputed", init="random", perplexity=15,
               random_state=0).fit_transform(distance)
     xy = (xy - xy.min(0)) / (xy.max(0) - xy.min(0))
+    # Nudge apart dots that would sit on top of each other.
+    for _ in range(60):
+        gap = xy[:, None, :] - xy[None, :, :]
+        length = np.linalg.norm(gap, axis=2)
+        np.fill_diagonal(length, 1)
+        push = np.clip(0.022 - length, 0, None) / np.maximum(length, 1e-6)
+        np.fill_diagonal(push, 0)
+        xy += 0.25 * (gap * push[:, :, None]).sum(1)
+    xy = (xy - xy.min(0)) / (xy.max(0) - xy.min(0))
 
     paths = sorted(DATA_DIR.glob("*.csv"))
     assert [major_name(p) for p in paths] == names

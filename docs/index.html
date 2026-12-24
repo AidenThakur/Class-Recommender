@@ -4,31 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Class Recommender</title>
-<meta name="claude:search" content="A map of college majors that lights up as you rate your interests with sliders. A major finder or recommender based on course descriptions.">
+<meta name="claude:search" content="A dashboard that matches interests to college majors using course descriptions. Rate 15 activities with sliders and see ranked majors, a map of similar programs, and each major's courses. A major finder or recommender.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<aside>
+<header>
   <h1>Class Recommender</h1>
-  <p class="quiet">Slide toward what you enjoy. Matching majors light up on the map.</p>
-  <div id="sliders"></div>
-  <button id="reset" type="button">Reset sliders</button>
-</aside>
+  <p>Rate how much you would enjoy each activity. Majors are ranked by how closely their course descriptions match.</p>
+</header>
 <main>
-  <div id="plot">
-    <svg id="map" role="group" aria-label="Map of majors placed by course similarity"></svg>
-    <div id="tooltip" hidden></div>
-  </div>
-  <p class="quiet" id="key">Each dot is a major; neighbors have similar courses. Bigger and brighter means a better match. Grey words mark where each interest sits.</p>
-  <div class="below">
-    <section>
+  <section class="card" id="quiz">
+    <div class="row"><h2>Your interests</h2><button id="reset" type="button">Reset</button></div>
+    <p class="hint">1 = not at all, 5 = a lot</p>
+    <div id="sliders"></div>
+  </section>
+
+  <div class="column">
+    <section class="card">
       <div class="row">
-        <h2>Closest matches</h2>
-        <select id="degree" aria-label="Degree type"><option value="">All degrees</option><option>B.A.</option><option>B.S.</option><option>B.F.A.</option></select>
+        <h2>Best fits</h2>
+        <label>Degree
+          <select id="degree"><option value="">All</option><option>B.A.</option><option>B.S.</option><option>B.F.A.</option></select>
+        </label>
       </div>
+      <p class="hint">The number is cosine similarity (0 to 1); bars compare each major with your top match. It measures word overlap, not your chance of success.</p>
       <ol id="ranking"></ol>
     </section>
-    <section id="detail" aria-live="polite"></section>
+
+    <section class="card">
+      <h2>Map of majors</h2>
+      <p class="hint">Dots close together tend to have similar course descriptions. Filled dots are your current top 10. Click any dot for details.</p>
+      <svg id="map" viewBox="0 0 600 400" role="img" aria-label="Scatter map of majors by course similarity"></svg>
+      <div id="tooltip" hidden></div>
+    </section>
+
+    <section class="card" id="detail" aria-live="polite"></section>
   </div>
 </main>
 <script src="data.js"></script>

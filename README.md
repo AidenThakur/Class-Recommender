@@ -9,7 +9,7 @@ This started as a class project that was not pushed at the time. The first commi
 Open `docs/index.html` in a browser. No server or install is needed.
 
 - Fifteen sliders that rerank the majors as you move them, with a degree-type filter
-- A map of all majors, placed by course similarity (t-SNE), that lights up with your matches
+- A map of all majors, placed by course similarity (t-SNE)
 - For any major: what drives its score, common course words, similar majors and its courses
 
 It is plain HTML, CSS and JavaScript. After the course data changes, rebuild its data with `python src/build_dashboard.py`.
